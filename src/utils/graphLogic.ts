@@ -398,34 +398,43 @@ export function computeJourneyBenchmarkLabel(
   completedCount: number,
   claimedBenchmarks: CareerNode[]
 ): string {
-  const mandiri = claimedBenchmarks.filter(
-    (b) => b.levelLabel === 'Tolak Ukur Mandiri'
-  );
-  if (mandiri.length >= 2) {
-    return 'Setara Engineer Multi-Alur Mandiri';
+  const cto = claimedBenchmarks.find((b) => b.id === 'c_cto');
+  if (cto) {
+    return 'Setara Chief Technology Officer (CTO)';
   }
-  if (mandiri.length === 1) {
-    return mandiri[0].title;
+
+  const expert = claimedBenchmarks.filter(
+    (b) => b.levelLabel === 'Posisi Expert, Lead & Eksekutif'
+  );
+  if (expert.length >= 2) {
+    return 'Setara Principal & Engineering Leader';
+  }
+  if (expert.length === 1) {
+    return `Setara ${expert[0].title}`;
+  }
+
+  const midSenior = claimedBenchmarks.filter(
+    (b) => b.levelLabel === 'Posisi Mid — Senior'
+  );
+  if (midSenior.length >= 2) {
+    return 'Setara Senior Engineer (Multi-Jalur)';
+  }
+  if (midSenior.length === 1) {
+    return `Setara ${midSenior[0].title}`;
   }
 
   const junior = claimedBenchmarks.filter(
-    (b) =>
-      b.levelLabel === 'Tolak Ukur Setara Junior' ||
-      b.levelLabel === 'Tolak Ukur Algoritmik'
+    (b) => b.levelLabel === 'Posisi Junior / Entry'
   );
   if (junior.length >= 2) {
-    return 'Setara Junior Developer (Multi-Bidang)';
+    return 'Siap Melamar Junior (Multi-Posisi)';
   }
   if (junior.length === 1) {
-    return junior[0].title;
+    return `Siap Jalur ${junior[0].title}`;
   }
 
-  if (claimedBenchmarks.length > 0) {
-    return claimedBenchmarks[0].title;
-  }
-
-  if (completedCount >= 12) {
-    return 'Menuju Setara Junior';
+  if (completedCount >= 8) {
+    return 'Fondasi Selesai — Menempuh Jalur Posisi';
   }
   if (completedCount >= 4) {
     return 'Paham Logika Dasar';
@@ -433,7 +442,7 @@ export function computeJourneyBenchmarkLabel(
   if (completedCount >= 1) {
     return 'Mulai Mengenal Konsep';
   }
-  return 'Tunas Awal — Mulai dari Akar Atas';
+  return 'Tunas Awal — Pilih / Ikuti Jalur dari Atas';
 }
 
 export function computeGlobalMastery(

@@ -36,6 +36,16 @@ export function HudBar({
     event.target.value = '';
   }
 
+  const juniorCareers = careers.filter(
+    (c) => c.levelLabel === 'Posisi Junior / Entry'
+  );
+  const midSeniorCareers = careers.filter(
+    (c) => c.levelLabel === 'Posisi Mid — Senior'
+  );
+  const expertLeadCareers = careers.filter(
+    (c) => c.levelLabel === 'Posisi Expert, Lead & Eksekutif'
+  );
+
   return (
     <header className="min-h-[66px] w-full bg-[#101620] border-b-[3px] border-slate-700 px-4 py-2 flex items-center justify-between gap-4 z-40 shrink-0 overflow-hidden">
       {/* LEFT: Title + Chapter Progress + Current Tolak Ukur Badge */}
@@ -88,19 +98,35 @@ export function HudBar({
       <div className="flex items-center gap-2 min-w-0 shrink">
         <select
           id="benchmark-route-select"
-          aria-label="Sorot Alur Tolak Ukur"
+          aria-label="Pilih Jalur Posisi Pekerjaan IT"
           value={previewCareerId ?? ''}
           onChange={(e) =>
             onSelectPreviewCareer(e.target.value ? e.target.value : null)
           }
-          className="px-2.5 py-1.5 bg-[#0A0F16] border-2 border-slate-600 focus:border-yellow-400 focus:outline-none text-xs text-slate-100 w-[220px] xl:w-[270px] truncate cursor-pixel-pointer"
+          className="px-2.5 py-1.5 bg-[#0A0F16] border-2 border-slate-600 focus:border-yellow-400 focus:outline-none text-xs text-slate-100 w-[235px] xl:w-[295px] truncate cursor-pixel-pointer"
         >
-          <option value="">🗺 Sorot Alur: Semua Akar Pohon</option>
-          {careers.map((career) => (
-            <option key={career.id} value={career.id}>
-              {career.title}
-            </option>
-          ))}
+          <option value="">🗺 Pilih Jalur Posisi IT (21 Profesi)</option>
+          <optgroup label="🌱 Posisi Entry / Junior (9 Jalur)">
+            {juniorCareers.map((career) => (
+              <option key={career.id} value={career.id}>
+                {career.title}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="🚀 Posisi Mid — Senior & PM (8 Jalur)">
+            {midSeniorCareers.map((career) => (
+              <option key={career.id} value={career.id}>
+                {career.title}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="👑 Expert, Architect, Lead & CTO (4 Jalur)">
+            {expertLeadCareers.map((career) => (
+              <option key={career.id} value={career.id}>
+                {career.title}
+              </option>
+            ))}
+          </optgroup>
         </select>
 
         {previewCareerReadiness && (

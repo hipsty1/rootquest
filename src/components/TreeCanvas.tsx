@@ -31,7 +31,7 @@ import {
   PadlockSprite,
 } from './PixelSprites';
 
-const MIN_ZOOM = 0.28;
+const MIN_ZOOM = 0.19;
 const MAX_ZOOM = 1.85;
 
 export function clampZoom(scale: number): number {
@@ -111,19 +111,20 @@ export function computeFocusViewport(
   return clampViewport({ x: rawX, y: rawY, scale }, containerWidth, containerHeight);
 }
 
+const C = TREE_CENTER_X;
 const DECORATIVE_ROOT_FIBERS: Array<{ d: string; width: number }> = [
-  { d: 'M 1560 220 C 1460 260, 1280 280, 1080 355', width: 7 },
-  { d: 'M 1280 292 C 1220 330, 1180 375, 1120 420', width: 4 },
-  { d: 'M 1615 220 C 1530 295, 1440 365, 1340 470', width: 6 },
-  { d: 'M 1455 375 C 1410 420, 1395 465, 1375 520', width: 3.5 },
-  { d: 'M 1785 220 C 1870 295, 1960 365, 2060 470', width: 6 },
-  { d: 'M 1945 375 C 1990 420, 2005 465, 2025 520', width: 3.5 },
-  { d: 'M 1840 220 C 1940 260, 2120 280, 2320 355', width: 7 },
-  { d: 'M 2120 292 C 2180 330, 2220 375, 2280 420', width: 4 },
-  { d: 'M 1650 560 C 1540 600, 1440 650, 1330 730', width: 5 },
-  { d: 'M 1750 560 C 1860 600, 1960 650, 2070 730', width: 5 },
-  { d: 'M 1460 970 C 1320 1015, 1160 1060, 960 1145', width: 5 },
-  { d: 'M 1940 970 C 2080 1015, 2240 1060, 2440 1145', width: 5 },
+  { d: `M ${C - 140} 220 C ${C - 240} 260, ${C - 420} 280, ${C - 620} 355`, width: 7 },
+  { d: `M ${C - 420} 292 C ${C - 480} 330, ${C - 520} 375, ${C - 580} 420`, width: 4 },
+  { d: `M ${C - 85} 220 C ${C - 170} 295, ${C - 260} 365, ${C - 360} 470`, width: 6 },
+  { d: `M ${C - 245} 375 C ${C - 290} 420, ${C - 305} 465, ${C - 325} 520`, width: 3.5 },
+  { d: `M ${C + 85} 220 C ${C + 170} 295, ${C + 260} 365, ${C + 360} 470`, width: 6 },
+  { d: `M ${C + 245} 375 C ${C + 290} 420, ${C + 305} 465, ${C + 325} 520`, width: 3.5 },
+  { d: `M ${C + 140} 220 C ${C + 240} 260, ${C + 420} 280, ${C + 620} 355`, width: 7 },
+  { d: `M ${C + 420} 292 C ${C + 480} 330, ${C + 520} 375, ${C + 580} 420`, width: 4 },
+  { d: `M ${C - 50} 560 C ${C - 160} 600, ${C - 260} 650, ${C - 370} 730`, width: 5 },
+  { d: `M ${C + 50} 560 C ${C + 160} 600, ${C + 260} 650, ${C + 370} 730`, width: 5 },
+  { d: `M ${C - 240} 970 C ${C - 380} 1015, ${C - 540} 1060, ${C - 740} 1145`, width: 5 },
+  { d: `M ${C + 240} 970 C ${C + 380} 1015, ${C + 540} 1060, ${C + 740} 1145`, width: 5 },
 ];
 
 function computeCollarOffset(siblingIndex: number, siblingCount: number): number {
@@ -1026,7 +1027,7 @@ export function TreeCanvas({
           <span className="inline-block w-2.5 h-2.5 bg-emerald-400" /> Sudah Paham
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-2.5 h-2.5 bg-yellow-400" /> Tolak Ukur
+          <span className="inline-block w-2.5 h-2.5 bg-yellow-400" /> Posisi Kerja IT
         </span>
       </div>
     </div>

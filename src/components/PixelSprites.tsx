@@ -103,6 +103,8 @@ function getFlowPalette(flow: RootFlowGroup): {
       return { outer: '#0E7490', inner: '#22D3EE', core: '#CFFAFE' };
     case 'frontend':
       return { outer: '#16A34A', inner: '#4ADE80', core: '#F0FDF4' };
+    case 'product_lead':
+      return { outer: '#A16207', inner: '#FACC15', core: '#FEF9C3' };
   }
 }
 
@@ -139,7 +141,6 @@ export function LearningNodeSprite({
       <rect x="3" y="4" width="10" height="8" fill={outerFill} />
       <rect x="5" y="3" width="6" height="10" fill={midFill} />
       <rect x="4" y="5" width="8" height="6" fill={midFill} />
-      {/* Living root seed / rune center */}
       <rect x="7" y="4" width="2" height="8" fill={coreFill} />
       <rect x="5" y="6" width="6" height="2" fill={coreFill} />
     </svg>
@@ -147,7 +148,7 @@ export function LearningNodeSprite({
 }
 
 interface CareerSpriteProps {
-  sprite: 'root_heart' | 'gold_chest' | 'emerald_gem' | 'cyan_relic';
+  sprite: 'root_heart' | 'gold_chest' | 'emerald_gem' | 'cyan_relic' | 'royal_crown';
   state: CareerState;
   size?: number;
 }
@@ -158,6 +159,81 @@ export function CareerTreasureSprite({
   size = 40,
 }: CareerSpriteProps): React.ReactElement {
   const isClaimed = state === 'claimed';
+
+  if (sprite === 'royal_crown') {
+    return (
+      <svg
+        viewBox="0 0 20 20"
+        width={size}
+        height={size}
+        shapeRendering="crispEdges"
+        className="pixel-art shrink-0"
+      >
+        {/* Outline */}
+        <rect x="2" y="5" width="16" height="11" fill="#090D12" />
+        <rect x="9" y="3" width="2" height="3" fill="#090D12" />
+        {/* Crown spikes */}
+        <rect
+          x="3"
+          y="6"
+          width="3"
+          height="7"
+          fill={isClaimed ? '#EAB308' : '#713F12'}
+        />
+        <rect
+          x="8"
+          y="4"
+          width="4"
+          height="9"
+          fill={isClaimed ? '#FACC15' : '#854D0E'}
+        />
+        <rect
+          x="14"
+          y="6"
+          width="3"
+          height="7"
+          fill={isClaimed ? '#EAB308' : '#713F12'}
+        />
+        {/* Crown body & base */}
+        <rect
+          x="3"
+          y="10"
+          width="14"
+          height="5"
+          fill={isClaimed ? '#CA8A04' : '#573B26'}
+        />
+        <rect
+          x="3"
+          y="13"
+          width="14"
+          height="2"
+          fill={isClaimed ? '#FEF08A' : '#A16207'}
+        />
+        {/* Crown jewels */}
+        <rect
+          x="4"
+          y="11"
+          width="2"
+          height="2"
+          fill={isClaimed ? '#38BDF8' : '#64748B'}
+        />
+        <rect
+          x="9"
+          y="9"
+          width="2"
+          height="3"
+          fill={isClaimed ? '#22C55E' : '#64748B'}
+        />
+        <rect
+          x="14"
+          y="11"
+          width="2"
+          height="2"
+          fill={isClaimed ? '#38BDF8' : '#64748B'}
+        />
+      </svg>
+    );
+  }
 
   if (sprite === 'root_heart') {
     return (
@@ -290,7 +366,6 @@ export function CareerTreasureSprite({
     );
   }
 
-  // emerald_gem
   return (
     <svg
       viewBox="0 0 20 20"

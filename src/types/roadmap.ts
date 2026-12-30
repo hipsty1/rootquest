@@ -11,7 +11,13 @@ export type RootFlowGroup =
   | 'cloud_devops'
   | 'backend'
   | 'system_design'
-  | 'frontend';
+  | 'frontend'
+  | 'product_lead';
+
+export type CareerTierGroup =
+  | 'Posisi Junior / Entry'
+  | 'Posisi Mid — Senior'
+  | 'Posisi Expert, Lead & Eksekutif';
 
 export interface VideoRef {
   channel: string;
@@ -48,8 +54,8 @@ export interface LearningNode {
 export interface CareerNode {
   id: string;
   title: string;
-  levelLabel: string;
-  sprite: 'root_heart' | 'gold_chest' | 'emerald_gem' | 'cyan_relic';
+  levelLabel: CareerTierGroup;
+  sprite: 'root_heart' | 'gold_chest' | 'emerald_gem' | 'cyan_relic' | 'royal_crown';
   prerequisiteIds: string[];
   position: { x: number; y: number };
   summary: string;

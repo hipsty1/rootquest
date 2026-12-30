@@ -88,18 +88,18 @@ export function CareerPopover({
         {career.summary}
       </p>
 
-      {/* Reflective Benchmark Meaning (No fake stats) */}
+      {/* Reflective Industry Role Context */}
       <div className="p-2.5 border-2 bg-cyan-950/40 border-cyan-600/70 text-cyan-100 text-xs leading-relaxed">
         <div className="font-bold text-[11px] text-cyan-300 mb-0.5">
-          Makna Tolak Ukur Perjalanan:
+          Peran &amp; Konteks di Dunia Kerja IT:
         </div>
         <div>{career.benchmarkNote}</div>
       </div>
 
-      {/* Progress Along This Root Flow */}
+      {/* Progress Along This Career Path */}
       <div className="p-2.5 bg-[#0D131C] border-2 border-slate-700 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-slate-200">Bab di Alur Akar Ini:</span>
+          <span className="font-bold text-slate-200">Jalur Menuju Posisi Ini:</span>
           <span className="font-bold text-cyan-300">
             {readiness.completedCount} / {readiness.totalCount} Bab Paham (
             {readiness.percentage}%)
